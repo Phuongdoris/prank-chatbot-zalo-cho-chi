@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Cấp mã kích hoạt</title><link rel="stylesheet" href="app.css">
+<style>textarea{width:100%;min-height:90px;font:15px/1.5 monospace;padding:12px;border:2px solid #a9938a;border-radius:12px;margin:4px 0 10px;overflow-wrap:anywhere}.in{max-width:720px}section{margin-bottom:36px}h2{margin-bottom:12px}select{font:inherit;min-height:50px;border-radius:12px;padding:0 14px;display:block;margin-top:4px}</style></head>
+<body><main class="band"><div class="in">
+<h1>Cấp mã kích hoạt</h1><p style="margin-top:10px">Trang này chỉ dành cho chủ app, chạy hoàn toàn trên máy của bạn và không gửi dữ liệu đi đâu.</p>
+<section id="taoma"><h2>Tạo mã cho phụ huynh</h2><form id="f">
+<label>Tên bé hoặc phụ huynh<input id="ten" required maxlength="40"></label>
+<label>Gói<select id="goi"><option value="1">1 tháng</option><option value="12">12 tháng</option></select></label>
+<label>Ngày bắt đầu<input id="tu" type="date" required></label><button class="b">Tạo mã</button></form>
+<p class="tin" id="tin" role="status" style="margin-top:12px"></p><textarea id="ma" readonly hidden aria-label="Mã kích hoạt"></textarea><button class="b w" id="chep" hidden>Chép mã</button></section>
+<section><h2>Khóa công khai</h2><p>Dán dòng này vào <code>khoaCongKhai</code> trong file config.js. Chỉ cần làm một lần.</p><textarea id="ck" readonly aria-label="Khóa công khai"></textarea></section>
+<section><h2>Khóa bí mật để sao lưu</h2><p>Cất ở nơi riêng tư và không gửi cho ai. Ai có khóa này cũng tự tạo mã được. Mất khóa thì phải tạo khóa mới và cấp lại mã cho mọi người.</p><button class="b w" id="hien">Hiện khóa bí mật</button><textarea id="bm" hidden aria-label="Khóa bí mật"></textarea><button class="b w" id="phuc" hidden>Dùng khóa vừa dán</button><p class="tin" id="tin2" role="status"></p></section>
+</div></main>
+<script>
+{
+const $=i=>document.getElementById(i),K='ada-kids-khoa',A={name:'ECDSA',namedCurve:'P-256'};
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
+const fmt=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+let khoa;
+async function nap(j){const k=await crypto.subtle.importKey('jwk',j,A,true,['sign']);
+  const p=await crypto.subtle.importKey('jwk',{kty:'EC',crv:'P-256',x:j.x,y:j.y},A,true,['verify']);
+  $('ck').value=b64(await crypto.subtle.exportKey('raw',p));khoa=k;localStorage.setItem(K,JSON.stringify(j))}
+(async()=>{const s=localStorage.getItem(K);if(s)return nap(JSON.parse(s));
+  const g=await crypto.subtle.generateKey(A,true,['sign','verify']);await nap(await crypto.subtle.exportKey('jwk',g.privateKey))})();
+$('tu').value=fmt(new Date());
+$('f').onsubmit=async e=>{e.preventDefault();const [y,m,d]=$('tu').value.split('-').map(Number),n=+$('goi').value;
+  const cuoi=new Date(y,m-1+n+1,0).getDate(),han=fmt(new Date(y,m-1+n,Math.min(d,cuoi)));
+  const o=b64(new TextEncoder().encode(JSON.stringify({ten:$('ten').value.trim(),han}))),k=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},khoa,new TextEncoder().encode(o));
+  $('ma').value=o+'.'+b64(k);$('ma').hidden=$('chep').hidden=false;$('tin').textContent='Mã dùng được đến hết ngày '+han.split('-').reverse().join('/')+'.'};
+$('chep').onclick=()=>navigator.clipboard.writeText($('ma').value).then(()=>$('tin').textContent='Đã chép mã.',()=>$('ma').select());
+$('hien').onclick=()=>{$('bm').hidden=$('phuc').hidden=false;$('bm').value=localStorage.getItem(K)};
+$('phuc').onclick=async()=>{try{await nap(JSON.parse($('bm').value));$('tin2').textContent='Đang dùng khóa này.'}catch{$('tin2').textContent='Khóa không đúng định dạng.'}};
+}
+</script></body></html>
