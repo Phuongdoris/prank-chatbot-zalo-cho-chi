@@ -17,7 +17,7 @@ const pic=w=>`<div class="pic ${w.n>4?'m':w.n>1?'m2':''}">${img(w.i,w.v).repeat(
 const LOA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9zm13-1.5v9a5 5 0 0 0 0-9zm0-4.4v2.2a7 7 0 0 1 0 13.4v2.2a9.200 9.200 0 0 0 0-17.800z"/></svg>';
 const loa=(id,c='')=>`<button class="loa ${c}" data-nghe="${id}" aria-label="Nghe">${LOA}</button>`;
 const may=new Audio(); let dut=()=>{};
-const nghe=(id,nhanh=1)=>new Promise(r=>{dut();dut=r;may.onended=may.onerror=r;may.src=`audio/${id}.mp3`;may.playbackRate=nhanh;may.play().catch(r)});
+const nghe=(id,nhanh=1)=>new Promise(r=>{dut();dut=r;may.onended=may.onerror=r;may.src=self.TIENG?.[id]?`data:audio/mpeg;base64,${TIENG[id]}`:`audio/${id}.mp3`;may.playbackRate=nhanh;may.play().catch(r)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nghe]');if(b)nghe(b.dataset.nghe)});
 
 // ---- mã kích hoạt: chữ ký ECDSA, app chỉ giữ khóa công khai ----
