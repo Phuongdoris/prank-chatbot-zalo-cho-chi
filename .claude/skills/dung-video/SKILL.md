@@ -53,7 +53,7 @@ Ghi vào `brand-sheet.md`: màu, font, kiểu phụ đề, nhịp cắt, kiểu 
 `--model small` nhanh hơn nhưng kém chính xác hơn mặc định `large-v3-turbo`.
 
 Script để lại file `.srt` cạnh thành phẩm. **Đọc lại và sửa** tên riêng, số tiền, thuật ngữ
-(Whisper hay nghe sai "Claude" thành "close"), rồi chạy lại với `--srt` và `--giu-lang`
+(Whisper hay nghe sai "Claude" thành "Cloud"), rồi chạy lại với `--srt` và `--giu-lang`
 trên bản đã cắt `*.cat.mp4`.
 
 Chỉ dùng nhạc người dùng đưa hoặc nhạc có giấy phép rõ ràng.

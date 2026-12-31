@@ -1,6 +1,7 @@
 """Cắt khoảng lặng, thêm phụ đề tô màu từng từ, nhạc nền và chuẩn âm lượng."""
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -26,10 +27,17 @@ def stamp(t, sep=","):
 
 def transcribe(path, model, lang):
     """Trả về các dòng ngắn; mỗi dòng là danh sách (bắt đầu, kết thúc, từ)."""
+    # Tải mô hình qua HTTPS thường: kiểu tải Xet cần thêm máy chủ ngoài danh sách cho phép
+    os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
+    import numpy as np
     from faster_whisper import WhisperModel
 
+    # Giải mã bằng FFmpeg: bộ giải mã đi kèm faster-whisper lỗi với một số bản PyAV
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-vn", "-ac", "1", "-ar", "16000",
+                          "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    audio = np.frombuffer(pcm, np.float32)
     segments, _ = WhisperModel(model, device="cpu", compute_type="int8").transcribe(
-        str(path), language=lang, word_timestamps=True, vad_filter=True)
+        audio, language=lang, word_timestamps=True, vad_filter=True)
     lines, cur = [], []
     for seg in segments:
         for w in seg.words:
@@ -43,7 +51,14 @@ def transcribe(path, model, lang):
         if cur:
             lines.append(cur)
             cur = []
-    return lines
+    # Gộp từ lẻ cuối câu vào dòng trước
+    out = []
+    for l in lines:
+        if len(l) == 1 and out and l[0][0] - out[-1][-1][1] < 0.3 and not re.search(r"[.!?,]$", out[-1][-1][2]):
+            out[-1].extend(l)
+        else:
+            out.append(l)
+    return out
 
 
 def read_srt(path):
