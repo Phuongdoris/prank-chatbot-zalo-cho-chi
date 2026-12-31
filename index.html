@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Trợ lý Ây Ai</title>
+<meta name="claude:search" content="Trang tương tác nhiều bước bằng tiếng Việt về một chú robot trả lời tin nhắn. Người xem bấm qua từng bước, chọn tính cách, chat thử rồi nhấn giữ nút cuối để xem điều bất ngờ. Nền xanh coban, robot trắng, kết thúc bằng màn đỏ vàng ngày Tết. Một trò đùa vui trong gia đình.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#1d4fe0;--deep:#123aae;--ink:#10204d;--sun:#ffd23f;--mute:#53608a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{height:100%}
+body{margin:0;min-height:100%;color-scheme:light;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;transition:background .5s}
+body.lol{--bg:#d3202f;--deep:#a8121f}
+main{max-width:1100px;margin:auto;padding:24px 16px 40px;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+h1,h2{font:800 clamp(32px,5vw,50px)/1.08 "Baloo 2",system-ui,sans-serif;margin:0 0 10px;text-wrap:balance}
+h2{font-size:clamp(27px,4vw,36px)}
+p{margin:0 0 14px}
+#bot{text-align:center}
+#bot svg{width:100%;max-height:66vh;display:block;overflow:visible}
+#say{display:inline-block;background:var(--sun);color:var(--ink);font-weight:600;padding:9px 18px;border-radius:20px;margin-top:10px}
+.card{background:#fff;border-radius:28px;padding:clamp(20px,3.4vw,38px);box-shadow:0 14px 0 var(--deep)}
+#bar{height:10px;border-radius:9px;background:#e3e9fb;margin-bottom:6px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:var(--bg);border-radius:9px;transition:width .4s}
+#no{font-size:14px;color:var(--mute);margin-bottom:16px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;border-radius:16px;border:2px solid #cdd7f6;background:#fff;padding:10px 16px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-color:var(--ink)}
+.go{width:100%;background:var(--sun);border-color:var(--sun);font:700 20px/1.3 "Baloo 2",system-ui,sans-serif;min-height:58px;margin-top:8px}
+.go:disabled{background:#eceff8;border-color:#eceff8;color:#6b7596;cursor:default}
+.price{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font:800 34px/1.2 "Baloo 2",system-ui,sans-serif;margin:4px 0 8px}
+.price s{font-size:20px;font-weight:600;color:var(--mute)}
+small{font-size:14px;color:var(--mute);display:block;margin-top:12px}
+ul{list-style:none;padding:0;margin:0 0 14px}
+li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #e3e9fb}
+li b{text-align:right;font-weight:600}
+.wait{color:var(--mute)}
+.pick{display:grid;gap:8px;margin-bottom:18px}
+.pick button{text-align:left}.pick span{display:block;font-size:14px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+[aria-pressed=true]{border-color:var(--bg);background:#e6edff}
+h3{font-size:16px;margin:0 0 8px}
+#pct{font:800 72px/1 "Baloo 2",system-ui,sans-serif}
+#log{min-height:200px;font-size:15px}
+#chat{height:min(46vh,340px);overflow-y:auto;background:#e4eaf5;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+#chat p{margin:0;max-width:84%;padding:9px 13px;border-radius:14px;background:#fff;align-self:flex-start;overflow-wrap:anywhere}
+#chat p.me{align-self:flex-end;background:#cdeaff}
+#chat p.dot{color:var(--mute);font-size:14px}
+form{display:flex;gap:8px}form input{flex:1;border:2px solid #cdd7f6;border-radius:16px;padding:10px 14px;min-height:48px}
+#hold{position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;min-height:92px;font-size:24px}
+#hold i{position:absolute;inset:0;background:#ff9d2e;transform:scaleX(0);transform-origin:left}
+#hold.on i{transform:none;transition:transform 3s linear}
+#hold span{position:relative}
+.lol .card h1{color:#b5121f}
+.lol .go{margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row button{flex:1 1 180px}
+#lid,#guy{transition:transform .9s cubic-bezier(.3,1.7,.5,1)}
+#guy{transform:translateY(125px);visibility:hidden}
+.lol #guy{transform:translateY(-80px);visibility:visible}
+.lol #lid{transform:translate(64px,-150px) rotate(20deg)}
+.lol #eyes{display:none}#dizzy{display:none}.lol #dizzy{display:block}
+.lol #bot svg{animation:ha .28s 9 alternate ease-in-out}
+@keyframes ha{to{transform:translateY(-12px) rotate(1.5deg)}}
+.c{position:fixed;top:-30px;width:12px;height:18px;border-radius:3px;pointer-events:none;animation:f linear forwards;z-index:3}
+@keyframes f{to{transform:translateY(112vh) rotate(900deg)}}
+@media(max-width:720px){main{grid-template-columns:minmax(0,1fr);gap:16px;align-content:start;padding-top:14px}#bot svg{height:170px}.lol #bot svg{height:270px}#say{margin-top:6px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}#lid,#guy,body{transition:none}}
+</style></head><body>
+<main>
+<div id="bot">
+<svg id="art" viewBox="0 0 400 420" role="img" aria-label="Chú robot trợ lý">
+<g id="guy"><path d="M95 330q8-105 105-105t105 105z" fill="#ff8a1f"/><rect x="180" y="195" width="40" height="45" fill="#e2a077"/><circle cx="200" cy="150" r="62" fill="#f3b98f"/><path d="M136 150q-8-78 64-78t64 78q-12-34-40-38-40 14-70 4-14 10-18 34z" fill="#23180f"/><path d="M160 146q12-14 24 0M216 146q12-14 24 0" stroke="#23180f" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M164 164h72q-4 38-36 38t-36-38z" fill="#7d1420"/><path d="M168 164h64l-3 11h-58z" fill="#fff"/><rect x="262" y="176" width="44" height="76" rx="8" fill="#15204a"/><rect x="267" y="183" width="34" height="56" rx="3" fill="#8fd6ff"/><circle cx="264" cy="222" r="13" fill="#f3b98f"/></g>
+<rect x="112" y="285" width="176" height="125" rx="40" fill="#dfe7fb"/><path d="M230 285h18q40 0 40 40v45q0 40-40 40h-18z" fill="#b9c8f0"/><circle cx="200" cy="350" r="22" fill="#ffd23f"/><path d="M191 350l7 8 13-16" stroke="#10204d" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="48" y="180" width="34" height="66" rx="16" fill="#ffd23f"/><rect x="318" y="180" width="34" height="66" rx="16" fill="#e8b01c"/>
+<path d="M68 138h264v100q0 64-64 64H132q-64 0-64-64z" fill="#fff"/><path d="M290 138h42v100q0 64-64 64h-20q42-10 42-64z" fill="#d3ddf7"/>
+<rect x="98" y="158" width="204" height="106" rx="44" fill="#10204d"/>
+<g id="eyes" fill="#ffd23f"><rect x="146" y="184" width="24" height="36" rx="12"/><rect x="230" y="184" width="24" height="36" rx="12"/><path d="M180 232q20 16 40 0" stroke="#ffd23f" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+<g id="dizzy" stroke="#ffd23f" stroke-width="8" stroke-linecap="round" fill="none"><path d="M144 188l26 26m0-26l-26 26M230 188l26 26m0-26l-26 26M178 240q11-12 22 0t22 0"/></g>
+<g id="lid" style="transform-box:fill-box;transform-origin:center"><path d="M200 66V30" stroke="#b9c8f0" stroke-width="9"/><circle cx="200" cy="24" r="16" fill="#ffd23f"/><path d="M68 142q0-80 84-80h96q84 0 84 80z" fill="#fff"/><path d="M248 62q84 0 84 80h-42q0-62-62-80z" fill="#d3ddf7"/></g>
+</svg><div id="say" aria-live="polite">Em chào quý khách ạ!</div></div>
+
+<div class="card"><div id="prog"><div id="bar"><i></i></div><div id="no"></div></div>
+<section><h1>Trợ lý trả lời tin nhắn thay chị</h1><p>Phiên bản riêng dành cho chị gái của tác giả. Tự trả lời tin nhắn, tự nói lời hay ý đẹp, ngày Tết vẫn trực.</p><div class="price"><s>Giá gốc: rất đắt</s>Chị gái: 0đ</div><button class="go" id="b0">Cài trợ lý cho tôi</button><small>5 bước, khoảng 2 phút. Không cần đăng nhập, không cần mật khẩu.</small></section>
+<section hidden><h2>Kiểm tra trước khi cài</h2><ul id="chk"></ul><button class="go" id="b1" disabled>Đang kiểm tra…</button></section>
+<section hidden><h2>Trợ lý nên nói chuyện thế nào?</h2><div class="pick" id="tone"></div><h3>Giao việc cho trợ lý</h3><div class="tags" id="jobs"></div><button class="go" id="b2">Cài với lựa chọn này</button></section>
+<section hidden><h2>Đang cài đặt</h2><div id="pct">0%</div><ul id="log"></ul></section>
+<section hidden><h2>Cài xong! Chị nhắn thử đi</h2><div id="chat" aria-live="polite"></div><div class="tags" id="quick"></div><form id="fm"><input id="msg" aria-label="Tin nhắn" placeholder="Nhắn cho trợ lý…" autocomplete="off" maxlength="200"><button>Gửi</button></form><button class="go" id="b4" hidden>Kích hoạt bản chính thức</button></section>
+<section hidden><h2>Bước cuối: đánh thức trợ lý</h2><p>Nhấn giữ nút bên dưới đủ 3 giây. Bật loa lên để nghe trợ lý chào chị câu đầu tiên.</p><button class="go" id="hold"><i></i><span>Nhấn và giữ</span></button><small id="tip">Đừng thả tay giữa chừng nhé.</small></section>
+<section hidden><h1 tabindex="-1" id="end">Chị bị lừa rồi! Há há há!</h1><p>Làm gì có trợ lý nào. Nãy giờ toàn là em trai chị ngồi gõ bằng tay.</p><h3>Cấu hình thật của “trợ lý”</h3><ul id="spec"></ul><button class="go" id="ha">Cười thêm phát nữa</button><div class="row"><button id="cp">Copy câu trả đũa</button><button id="re">Xem lại từ đầu</button></div><small>Máy chị không bị cài gì cả, tin nhắn thử cũng không gửi đi đâu. Chúc chị gái năm mới cười nhiều như hôm nay!</small></section>
+</div></main>
+<script>{
+const $=i=>document.getElementById(i),S=[...document.querySelectorAll('section')],nap=t=>new Promise(r=>setTimeout(r,t));
+let step=0,turn=0,busy=false,ac,run=0;
+const says=['Em chào quý khách ạ!','Để em xem máy quý khách…','Quý khách thích em thế nào ạ?','Em đang nạp bộ não…','Em sẵn sàng phục vụ!','Hồi hộp quá quý khách ơi…','Hí hí, em trai chị đây!'];
+const rows=a=>a.map(([x,y])=>`<li><span>${x}</span><b>${y}</b></li>`).join('');
+$('spec').innerHTML=rows([['Bộ xử lý','1 em trai'],['Tốc độ gõ','2 ngón cái'],['Nguồn điện','Cà phê sữa đá'],['Mức lạm dụng ây ai','Hơi bị cao'],['Phí bản quyền','1 ly trà sữa, chị trả']]);
+$('tone').innerHTML=[['Lễ phép','“Dạ thưa quý khách, em nghe ạ.”'],['Chốt đơn thần tốc','“Quý khách lấy mấy cái để em gói?”'],['Hết lòng phục vụ','“Quý khách nói gì em cũng làm.”']].map(([a,b],i)=>`<button aria-pressed="${!i}">${a}<span>${b}</span></button>`).join('');
+$('jobs').innerHTML=['Trả lời tin nhắn','Chúc Tết','Khen chị xinh','Từ chối khéo','Nhắc uống nước'].map((a,i)=>`<button aria-pressed="${i<2}">${a}</button>`).join('');
+$('tone').onclick=e=>{const b=e.target.closest('button');if(b)for(const x of $('tone').children)x.setAttribute('aria-pressed',x===b)};
+$('jobs').onclick=e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')};
+
+function show(n){step=n;run++;S.forEach((s,i)=>s.hidden=i!==n);$('prog').hidden=n===0||n===6;
+ $('bar').firstChild.style.width=n*20+'%';$('no').textContent=`Bước ${n} trên 5`;$('say').textContent=says[n];
+ document.body.classList.toggle('lol',n===6);$('art').setAttribute('viewBox',n===6?'-20 -140 460 560':'0 0 400 420');
+ scrollTo(0,0);if(n===1)check(run);if(n===3)install(run);if(n===4)chat0(run);if(n===6)$('end').focus({preventScroll:true})}
+
+async function check(r){const L=[['Điện thoại','Tương thích'],['Bộ nhớ trống','Đủ chỗ cho 1 trợ lý'],['Tin nhắn cần trả lời','Nhiều'],['Quan hệ với tác giả','Chị gái, được ưu tiên']];
+ $('b1').disabled=true;$('b1').textContent='Đang kiểm tra…';
+ for(let i=0;i<=L.length;i++){$('chk').innerHTML=rows(L.map((x,j)=>j<i?x:[x[0],'<span class="wait">…</span>']));await nap(750);if(r!==run)return}
+ $('b1').disabled=false;$('b1').textContent='Đạt yêu cầu, tiếp tục'}
+
+async function install(r){const L=[[12,'Tải bộ não tiếng Việt'],[31,'Học nói “dạ”, “ạ” và “quý khách”'],[52,'Nạp các đầu việc chị đã giao'],[74,'Cộng hưởng với toàn bộ ây ai trên thế giới'],[90,'Kiểm tra mức độ lạm dụng ây ai'],[99,'Chờ máy chủ uống nốt ngụm cà phê']];
+ $('log').innerHTML='';$('pct').textContent='0%';let p=0;
+ for(const [to,t] of L){$('log').insertAdjacentHTML('beforeend',`<li><span>${t}</span><b class="wait">…</b></li>`);
+  while(p<to){p++;$('pct').textContent=p+'%';await nap(55);if(r!==run)return}
+  await nap(to===99?2600:450);if(r!==run)return;$('log').lastChild.lastChild.textContent='Xong'}
+ $('pct').textContent='100%';await nap(700);if(r===run)show(4)}
+
+const Q=[['Em làm được những gì?','Khen chị một câu đi','Em có thông minh không?'],['Thật không đó?','Làm luôn cho chị xem','Sao trả lời chậm vậy?'],['Em là người hay máy?','Em trai chị đâu rồi?','Khả nghi nha'],[]];
+const A=[['Dạ em đã tiếp nhận. Em xin phép hỏi ý kiến toàn bộ ây ai trên thế giới…','Kết quả: quý khách nói gì cũng đúng ạ. Độ chính xác 100%.'],['Dạ câu này hơi khó, để em hỏi lại anh chủ…','Ý em là hỏi lại máy chủ ạ!'],['Dạ em là máy 100% ạ. Bíp bíp.','Quý khách đợi xíu, máy chủ đang chạy ra lấy ship hàng.','À nhầm, đang bảo trì hệ thống. Quý khách bấm nút kích hoạt để hết lỗi này nha!']];
+function put(t,c){const p=document.createElement('p');p.textContent=t;p.className=c||'';$('chat').append(p);$('chat').scrollTop=1e6;return p}
+function quick(){$('quick').innerHTML=Q[turn].map(t=>`<button>${t}</button>`).join('')}
+async function bot(t,r){const d=put('Trợ lý đang gõ…','dot');await nap(900+t.length*16);d.remove();if(r===run)put(t)}
+async function chat0(r){turn=0;busy=true;$('chat').innerHTML='';$('quick').innerHTML='';$('fm').hidden=false;$('b4').hidden=true;
+ await bot('Dạ em chào quý khách! Em là trợ lý ảo do em trai quý khách vừa cài vào. Quý khách cần gì cứ nhắn, em sẽ hết lòng phục vụ ạ.',r);if(r!==run)return;busy=false;quick()}
+async function send(t){t=t.trim();if(!t||busy||turn>2)return;const r=run;busy=true;$('msg').value='';$('quick').innerHTML='';put(t,'me');
+ for(const x of A[turn]){await bot(x,r);if(r!==run)return}
+ turn++;busy=false;quick();if(turn>2){$('fm').hidden=true;$('b4').hidden=false;$('say').textContent='Bíp bíp. Em là máy thật mà!'}}
+$('fm').onsubmit=e=>{e.preventDefault();send($('msg').value)};
+$('quick').onclick=e=>{if(e.target.matches('button'))send(e.target.textContent)};
+
+function wake(){try{ac=ac||new AudioContext();ac.resume()}catch(e){}}
+function laugh(){if(!ac)return;let t=ac.currentTime+.05;
+ for(let i=0;i<13;i++){const o=ac.createOscillator(),g=ac.createGain(),f=i<9?330-i*13:260-(i-9)*20,d=i===8?.3:.13;o.type='sawtooth';o.frequency.setValueAtTime(f*1.15,t);o.frequency.exponentialRampToValueAtTime(f*.8,t+d);
+  for(const [q,v] of [[850,1],[1300,.7],[2700,.25]]){const b=ac.createBiquadFilter(),k=ac.createGain();b.type='bandpass';b.frequency.value=q;b.Q.value=7;k.gain.value=v;o.connect(b).connect(k).connect(g)}
+  g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.8,t+.025);g.gain.exponentialRampToValueAtTime(.001,t+d);g.connect(ac.destination);o.start(t);o.stop(t+d+.02);t+=d+(i===8?.22:.06)}}
+function party(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ for(let i=0;i<70;i++){const c=document.createElement('i');c.className='c';c.style.cssText=`left:${Math.random()*100}%;background:${['#ffd23f','#ff9ab5','#fff','#ff8a1f'][i%4]};animation-duration:${2+Math.random()*2.5}s;animation-delay:${Math.random()*.9}s`;c.onanimationend=()=>c.remove();document.body.append(c)}}
+function boom(){stop();show(6);laugh();party()}
+let tm=[];const lab=$('hold').lastChild;
+function hold(){if(tm.length)return;wake();$('hold').classList.add('on');lab.textContent='3…';tm=[setTimeout(()=>lab.textContent='2…',1000),setTimeout(()=>lab.textContent='1…',2000),setTimeout(boom,3000)]}
+function stop(){tm.forEach(clearTimeout);tm=[];$('hold').classList.remove('on');lab.textContent='Nhấn và giữ'}
+function drop(){if(tm.length){stop();$('tip').textContent='Ơ, sắp được rồi mà! Chị giữ lại đủ 3 giây nha.'}}
+$('hold').onpointerdown=e=>{try{$('hold').setPointerCapture(e.pointerId)}catch(x){}hold()};
+$('hold').onpointerup=$('hold').onpointercancel=$('hold').onblur=drop;
+$('hold').oncontextmenu=e=>e.preventDefault();
+$('hold').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();hold()}};
+$('hold').onkeyup=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();drop()}};
+$('hold').onclick=e=>{if(!e.detail&&!e.pointerType){wake();boom()}};
+
+for(const i of [0,1,2,4])$('b'+i).onclick=()=>show(i+1);
+$('ha').onclick=()=>{wake();laugh();party()};
+$('re').onclick=()=>show(0);
+$('cp').onclick=async()=>{const t='Được lắm em trai. Chị ghi sổ rồi nha, nợ chị một ly trà sữa size lớn!';try{await navigator.clipboard.writeText(t);$('cp').textContent='Đã copy, dán gửi em trai đi'}catch(e){$('cp').textContent=t}};
+const h=window.claude?.hot;h?.snapshot?.(()=>({step}));const start=d=>show(Math.min(6,d?.step|0));h?.ready?h.ready(start):start(h?.data);
+}</script></body></html>
