@@ -26,8 +26,12 @@ Phiên cloud là tạm thời: gửi file thành phẩm cho người dùng ngay 
 | Motion graphic bằng HTML | `hyperframes` (skill `hyperframes` nếu có) |
 | Video bằng React, nhiều cảnh, theo dữ liệu | Remotion: `npx create-video@latest --yes --blank --no-tailwind <tên>` |
 | Tải video tham chiếu | `yt-dlp` |
+| Mổ xẻ video mẫu từng cảnh: quay thật, AI hay code, nhịp cắt, âm thanh | skill `rea-video` |
+| Chép lại chuyển động của web, GIF, 3D thành code | skill `reanimate` |
+| Làm trọn gói từ một câu ý tưởng | OpenMontage ở `/opt/OpenMontage`: đọc `AGENT_GUIDE.md` rồi làm trong thư mục đó, chép thành phẩm về `Exports` |
 
 Thiếu công cụ thì chạy `bash .claude/skills/dung-video/scripts/setup.sh`.
+OpenMontage có nhiều nguồn trả phí cần API key: mặc định chỉ dùng nguồn miễn phí, hỏi trước khi dùng thứ tốn tiền.
 Render Remotion trên cloud: thêm `--browser-executable=/opt/pw-browsers/chromium_headless_shell`.
 
 ## Bước 1: Học gu
