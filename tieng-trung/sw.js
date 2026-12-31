@@ -1,8 +1,8 @@
 // Mở được khi mất mạng. Trang và mã nguồn: lấy bản mới trước; âm thanh: lấy từ máy trước.
-const KHO='ada-kids-1';
+const KHO='ada-kids-2';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(KHO).then(async c=>{
-  await c.addAll(['./','index.html','app.css','app.js','config.js','data.js','icons.js','hanzi.js','vendor/hanzi-writer.min.js','vendor/qrcode.js','icon.svg','manifest.json']);
-  const ma=await (await fetch('data.js')).text(); const am=[...new Set([...ma.matchAll(/"(?:a|hoc|bong|bongden|doi|gioi|thu|xong)":"([0-9a-f]{8})"/g)].map(m=>'audio/'+m[1]+'.mp3'))];
+  await c.addAll(['./','index.html','app.css','app.js','tranh.js','config.js','data.js','icons.js','hanzi.js','vendor/hanzi-writer.min.js','vendor/qrcode.js','icon.svg','manifest.json']);
+  const ma=await (await fetch('data.js')).text(); const am=[...new Set([...ma.matchAll(/"\w+":"([0-9a-f]{8}[bg]?)"/g)].map(m=>'audio/'+m[1]+'.mp3'))];
   await Promise.allSettled(am.map(a=>c.add(a)));
 }))});
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));

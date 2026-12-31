@@ -3,7 +3,7 @@ python3 chon_ban.py <thư mục model> <audio-cmn> [phần] [tổng phần]"""
 import sherpa_onnx as s,numpy as np,json,sys,subprocess,pathlib,glob,re
 from pypinyin import lazy_pinyin,Style
 from thu_am_chung import L
-m=pathlib.Path(sys.argv[1]);cmn=pathlib.Path(sys.argv[2])/'64k/hsk';i,n=(int(x) for x in (sys.argv[3:5] or (0,1)));g=pathlib.Path(__file__).parent;o=g.parent/'audio'
+m=pathlib.Path(sys.argv[1]);cmn=pathlib.Path(sys.argv[2])/'64k/hsk';i,n=(int(x) for x in (sys.argv[3:5] or (0,1)));g=pathlib.Path(__file__).parent;o=g/'goc'
 A=str(m/'asr/sherpa-onnx-paraformer-zh-small-2024-03-09')+'/'
 R=s.OfflineRecognizer.from_paraformer(paraformer=glob.glob(A+'model*.onnx')[0],tokens=A+'tokens.txt',num_threads=1)
 d=str(m/'kokoro-int8-multi-lang-v1_1/kokoro-int8-multi-lang-v1_1')+'/'
@@ -22,13 +22,13 @@ def ghep(ds,f): # nối các chữ, cắt khoảng lặng, chồng 40 ms
         if len(x): x=np.concatenate([x[:-h],x[-h:]+y[:h],y[h:]])
         else: x=y
     mp3(x,24000,f)
-J=json.load(open(g/'am_thanh.json'));may=[(k,t) for k,(l,t) in J.items() if l=='zh' and not (cmn/f'cmn-{t}.mp3').exists()]
+J={k[:8]:v for k,v in json.load(open(g/'am_thanh.json')).items()};may=[(k,t) for k,(l,t) in J.items() if l=='zh' and not (cmn/f'cmn-{t}.mp3').exists()]
 for k,t in may[i::n]:
     f=o/f'{k}.mp3'
     if t in GHEP and '--ghep' in sys.argv: ghep(GHEP[t].split(),f);print('ghép',t,'->',doc(f),flush=True);continue
-    if t in GHEP or p(doc(f))==p(t): continue
+    if t in GHEP or (f.exists() and p(doc(f))==p(t)): continue
     tmp=pathlib.Path(f'/tmp/cb{i}.mp3');nghe=[]
     for sid,sp in ((3,.82),(3,.95),(10,.9),(25,.9),(45,.9)):
         a=M.generate(t,sid=sid,speed=sp);mp3(np.array(a.samples,np.float32),a.sample_rate,tmp);h=doc(tmp);nghe.append(h)
         if p(h)==p(t): f.write_bytes(tmp.read_bytes());print('ok',t,sid,flush=True);break
-    else: print('CHƯA ĐƯỢC',k,t,nghe,flush=True)
+    else: print('CHƯA ĐƯỢC',k,t,nghe,flush=True); f.exists() or f.write_bytes(tmp.read_bytes())

@@ -58,5 +58,17 @@ TEEN = [  # 11-18 tuổi: hội thoại, ngữ pháp, gõ pinyin
   "想 / 准备 + động từ", "想 là muốn, 准备 là đã có dự định rõ hơn: 我想留学 (mình muốn du học), 我准备学设计 (mình định học thiết kế).", ["我 想 去 中国 留学 。|Mình muốn đi du học Trung Quốc.", "你 准备 学 什么 专业 ？|Bạn định học ngành gì?"], "中国"),
 ]
 
+# Hoạt cảnh cho bài 6-10 tuổi: (phông cảnh, tên A, tên B, các câu). Kiểu người: trai, gai, ban (cô bán hàng)
+CANH = [
+ ("congvien","trai","gai",["A|你好 ！ 你 叫 什么 名字 ？|Chào bạn! Bạn tên là gì?","B|你好 ！ 我 叫 小美 。|Chào bạn! Mình tên Tiểu Mỹ.","A|我 叫 小安 ， 我 是 学生 。|Mình tên Tiểu An, mình là học sinh.","B|我们 是 朋友 ！|Chúng mình là bạn!"]),
+ ("tiec","trai","gai",["A|小美 ， 你 几 岁 ？|Tiểu Mỹ, bạn mấy tuổi?","B|我 七 岁 ， 你 呢 ？|Mình bảy tuổi, còn bạn?","A|我 八 岁 。|Mình tám tuổi.","B|生日 快乐 ！|Chúc mừng sinh nhật!"]),
+ ("nha","trai","gai",["A|这 是 你 的 家 吗 ？|Đây là nhà bạn à?","B|是 ， 这 是 我 的 家 。|Ừ, đây là nhà mình.","A|你 家 有 几 口 人 ？|Nhà bạn có mấy người?","B|我 家 有 五 口 人 。|Nhà mình có năm người."]),
+ ("lop","trai","gai",["A|这 是 谁 的 书包 ？|Đây là cặp của ai?","B|这 是 我 的 书包 。|Đây là cặp của mình.","A|书 在 哪儿 ？|Quyển sách ở đâu?","B|书 在 书包 里 。|Sách ở trong cặp."]),
+ ("phong","trai","gai",["A|现在 几 点 ？|Bây giờ là mấy giờ?","B|现在 八 点 。|Bây giờ là tám giờ.","A|今天 星期几 ？|Hôm nay là thứ mấy?","B|今天 是 星期一 。|Hôm nay là thứ Hai."]),
+ ("congvien","trai","gai",["A|今天 很 热 。|Hôm nay rất nóng.","B|是 啊 ， 太阳 很 大 。|Ừ, nắng to quá.","A|明天 下雨 吗 ？|Ngày mai có mưa không?","B|明天 下雨 。|Ngày mai có mưa."]),
+ ("cho","trai","ban",["A|你好 ， 我 想 买 饺子 。|Chào cô, cháu muốn mua sủi cảo.","B|好 的 ， 你 要 几 个 ？|Được, cháu muốn mấy cái?","A|我 要 十 个 ， 多少 钱 ？|Cháu muốn mười cái, bao nhiêu tiền ạ?","B|十 块 钱 。|Mười đồng."]),
+ ("congvien","trai","gai",["A|你 喜欢 什么 ？|Bạn thích gì?","B|我 喜欢 画画 ， 你 呢 ？|Mình thích vẽ, còn bạn?","A|我 喜欢 踢足球 。|Mình thích đá bóng.","B|我们 一起 玩 吧 ！|Chúng mình cùng chơi nhé!"]),
+]
+
 # Lời dẫn tiếng Việt cho bé chưa biết đọc
-LOI = {"hoc": "Bé nghe và nói theo nhé!", "bong": "Nghe xem, là quả bóng nào?", "bongden": "Cái bóng này là của bạn nào?", "doi": "Tìm hai hình giống nhau nhé!", "gioi": "Giỏi quá!", "thu": "Bé thử lại nhé!", "xong": "Bé giỏi lắm! Học xong một bài rồi!"}
+LOI = {"chao": "Chào bé! Mình là gấu Bông. Cùng chơi nhé!", "hoc": "Bé nghe và nói theo nhé!", "bong": "Nghe xem, là quả bóng nào?", "tim": "Các bạn trốn đâu rồi? Bé tìm giúp mình nhé!", "nhay": "Nhảy lên đập gạch nào!", "votay": "Vỗ tay cùng gấu Bông nhé!", "doi": "Tìm hai hình giống nhau nhé!", "gioi": "Giỏi quá!", "hay": "Hay quá!", "tuyet": "Tuyệt vời!", "thu": "Bé thử lại nhé!", "xong": "Bé giỏi lắm! Học xong một bài rồi!"}
